@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기술 정보 - 홈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="logo">
+                <span>💡</span>
+                <span>기술 정보</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="/">홈</a></li>
+                    <li><a href="/maven">Maven</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="page-title">기술 정보 허브</h1>
+        <p class="page-subtitle">개발에 필요한 다양한 기술 정보를 한눈에 확인하세요</p>
+
+        <div class="topics-grid">
+            <a th:each="topic : ${topics}" th:href="@{'/' + ${topic.id}}" class="topic-card">
+                <div class="topic-icon" th:text="${topic.icon}">📦</div>
+                <h2 class="topic-name" th:text="${topic.name}">Topic Name</h2>
+                <p class="topic-description" th:text="${topic.description}">Topic Description</p>
+            </a>
+        </div>
+
+        <div class="content-section" style="margin-top: 3rem;">
+            <h2>이 사이트에 대하여</h2>
+            <p>
+                이 웹사이트는 개발자들을 위한 기술 정보를 제공합니다.
+                현재는 Maven에 대한 기본 정보를 제공하고 있으며,
+                앞으로 Gradle, Spring, Docker 등 다양한 기술 주제를 추가할 예정입니다.
+            </p>
+            <p>
+                각 주제별로 핵심 개념, 사용법, 그리고 실무에서 자주 사용하는 명령어들을
+                쉽고 명확하게 설명합니다.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 기술 정보 웹사이트. Spring Boot로 제작되었습니다.</p>
+    </footer>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+
+</html>
