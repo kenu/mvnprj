@@ -30,9 +30,7 @@
         <div th:replace="${content}"></div>
     </main>
 
-    <footer>
-        <p>&copy; 2025 기술 정보 웹사이트. Spring Boot로 제작되었습니다.</p>
-    </footer>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
 
     <script th:src="@{/js/main.js}"></script>
 </body>
